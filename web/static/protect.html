@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protect a Photo | APIPS</title>
+  <meta name="description" content="Upload a portrait photo, choose Low, Mid, or High protection, compare before and after, and download a clean PNG with metadata removed.">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/nav.js" defer></script>
+  <script src="/static/js/protect.js" defer></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/static/assets/logo.svg" alt="" width="32" height="32" aria-hidden="true">
+        <span>APIPS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-list">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="primary-nav-list" class="nav-list">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/protect" aria-current="page">Protect</a></li>
+          <li><a class="nav-link" href="/results">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero: one big headline, one short line, one clear button -->
+    <section class="hero hero--narrow">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Protect your portrait</h1>
+          <p class="lead">Your photo stays in temporary memory, hidden camera details are removed, and nothing is ever saved.</p>
+          <a class="btn btn--primary" href="#protect-workspace" id="jump-to-upload">Choose a photo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="protect-workspace">
+      <div class="container">
+        <!-- Service busy / mode info banner (populated cleanly via JS when needed) -->
+        <div id="service-banner" class="banner banner--calm" role="status" hidden style="margin-block-end: var(--space-5);"></div>
+
+        <div class="workspace-card">
+          <!-- Inline alert for validation, rate limit, or server errors -->
+          <div id="error-banner" class="banner banner--error" role="alert" hidden></div>
+
+          <!-- Step 1 & 2: Upload + Level form -->
+          <form id="protect-form" novalidate>
+            <div style="display: grid; gap: var(--space-6);">
+              <!-- Upload dropzone -->
+              <div>
+                <div class="dropzone" id="dropzone">
+                  <input
+                    id="photo-input"
+                    class="dropzone-input"
+                    type="file"
+                    name="photo"
+                    accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                    aria-describedby="upload-hint consent-note"
+                  >
+                  <div class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 16V4M7 9l5-5 5 5"/>
+                      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                    </svg>
+                  </div>
+                  <span class="dropzone-title">Drop a portrait photo here, or click to select</span>
+                  <span class="dropzone-hint" id="upload-hint">JPG or PNG, up to 10 MB, with one clear front-facing person.</span>
+                </div>
+
+                <!-- Selected file preview (hidden in empty state) -->
+                <div id="selected-preview" class="selected-preview" hidden style="margin-block-start: var(--space-4);">
+                  <img id="selected-thumb" class="selected-thumb" src="" alt="Preview of your selected portrait">
+                  <div class="selected-info">
+                    <strong id="selected-name">Portrait selected</strong>
+                    <span id="selected-meta" class="dropzone-hint">Ready to protect</span>
+                  </div>
+                  <button type="button" class="btn btn--secondary" id="clear-file-btn">Change photo</button>
+                </div>
+
+                <p id="consent-note" class="consent-line">Only upload photos of yourself or people who agreed.</p>
+              </div>
+
+              <!-- Protection level selection -->
+              <fieldset class="level-fieldset">
+                <legend>Choose a protection level</legend>
+                <div class="level-options">
+                  <label class="level-option">
+                    <input type="radio" name="level" value="low">
+                    <span class="level-option-head">
+                      <strong>Low</strong>
+                      <span class="level-radio-dot" aria-hidden="true"></span>
+                    </span>
+                    <p>Closest to your original photo, with lighter protection against face-swapping.</p>
+                  </label>
+
+                  <label class="level-option">
+                    <input type="radio" name="level" value="mid" checked>
+                    <span class="level-option-head">
+                      <strong>Mid</strong>
+                      <span class="level-radio-dot" aria-hidden="true"></span>
+                    </span>
+                    <p>Natural look with strong everyday protection after social media compression.</p>
+                  </label>
+
+                  <label class="level-option">
+                    <input type="radio" name="level" value="high">
+                    <span class="level-option-head">
+                      <strong>High</strong>
+                      <span class="level-radio-dot" aria-hidden="true"></span>
+                    </span>
+                    <p>Maximum defense against resizing and editing, with a very subtle texture trade-off.</p>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Submit button -->
+              <div class="action-row">
+                <button type="submit" class="btn btn--primary" id="submit-btn" disabled>Protect my photo</button>
+                <span class="dropzone-hint" id="empty-state-hint">Select a portrait photo above to begin.</span>
+              </div>
+            </div>
+          </form>
+
+          <!-- Loading / Queue / Progress State -->
+          <div id="progress-panel" class="progress-panel" hidden>
+            <div class="progress-header">
+              <span id="progress-stage" class="progress-stage" role="status" aria-live="polite">Starting protection in memory</span>
+              <span id="progress-pct" class="progress-pct">0%</span>
+            </div>
+            <progress id="progress-bar" class="apips-progress" max="100" value="0" aria-labelledby="progress-stage"></progress>
+            <p id="queue-note" class="dropzone-hint" hidden></p>
+            <div class="action-row">
+              <button type="button" class="btn btn--secondary" id="cancel-btn">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Finished Result Panel -->
+          <div id="result-panel" class="result-panel" hidden>
+            <div class="banner banner--calm" role="status" aria-live="polite" id="done-banner">
+              Your protected photo is ready. The server copy has already been cleared from memory.
+            </div>
+
+            <div class="view-switcher" role="group" aria-label="Comparison view mode">
+              <button type="button" class="view-tab" id="view-side-btn" aria-pressed="true">Side by side</button>
+              <button type="button" class="view-tab" id="view-slider-btn" aria-pressed="false">Compare slider</button>
+            </div>
+
+            <!-- Side-by-side view -->
+            <div id="side-by-side-view" class="side-by-side">
+              <figure class="photo-frame">
+                <img id="orig-img" src="" alt="Your original uploaded portrait">
+                <figcaption>Original photo</figcaption>
+              </figure>
+              <figure class="photo-frame">
+                <img id="prot-img" src="" alt="Your portrait protected with APIPS">
+                <figcaption>Protected photo</figcaption>
+              </figure>
+            </div>
+
+            <!-- Interactive native range comparison slider view -->
+            <div id="slider-view" class="compare-box" hidden>
+              <div class="compare-tags" aria-hidden="true">
+                <span>Original</span>
+                <span>Protected</span>
+              </div>
+              <div class="compare-stage" id="compare-stage">
+                <img id="slider-prot-img" class="compare-img" src="" alt="Protected portrait">
+                <div class="compare-overlay">
+                  <img id="slider-orig-img" src="" alt="Original portrait">
+                </div>
+                <div class="compare-divider" aria-hidden="true"></div>
+              </div>
+              <div class="compare-slider-wrap">
+                <label for="compare-range">Slide to compare original and protected</label>
+                <input
+                  id="compare-range"
+                  class="apips-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50"
+                  aria-valuetext="50% original, 50% protected"
+                >
+              </div>
+            </div>
+
+            <!-- Quality summary in plain words -->
+            <div class="quality-grid">
+              <div class="quality-item">
+                <span class="quality-label">Visual closeness</span>
+                <span class="quality-value" id="q-closeness">—</span>
+                <span class="quality-sub" id="q-closeness-sub">Checked against your original</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-label">Hidden photo details</span>
+                <span class="quality-value" id="q-privacy">Removed</span>
+                <span class="quality-sub" id="q-privacy-sub">Camera &amp; location metadata stripped</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-label">Processing time</span>
+                <span class="quality-value" id="q-time">—</span>
+                <span class="quality-sub" id="q-level-sub">Protected in temporary memory</span>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <a id="download-btn" class="btn btn--primary" href="#" download="apips-protected.png">Download protected photo</a>
+              <button type="button" class="btn btn--secondary" id="reset-btn">Protect another photo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a class="brand" href="/">
+          <img src="/static/assets/logo.svg" alt="" width="28" height="28" aria-hidden="true">
+          <span>APIPS</span>
+        </a>
+        <p>Capstone Project · FPT University, Ho Chi Minh City · Supervisor: Trần Văn Ninh</p>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/protect">Protect</a></li>
+        <li><a href="/results">Results</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

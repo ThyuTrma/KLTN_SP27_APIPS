@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIPS — Protect Your Portrait Photos Before You Post</title>
+  <meta name="description" content="APIPS adds an invisible layer of protection to your portrait photos before posting online, making it much harder for AI face-swap tools to copy your identity.">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/static/assets/logo.svg" alt="" width="32" height="32" aria-hidden="true">
+        <span>APIPS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-list">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="primary-nav-list" class="nav-list">
+          <li><a class="nav-link" href="/" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="/protect">Protect</a></li>
+          <li><a class="nav-link" href="/results">Results</a></li>
+          <li><a class="btn btn--primary btn--nav" href="/protect">Protect a photo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero: one big headline, one short line, one clear button -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Keep your face yours before you post.</h1>
+          <p class="lead">APIPS adds an invisible shield to your portrait so AI face-swap tools can no longer copy your identity.</p>
+          <a class="btn btn--primary" href="/protect">Protect a photo</a>
+        </div>
+
+        <!-- REPLACEABLE IMAGE SLOT -->
+        <figure class="media-slot">
+          <img src="/static/assets/illustrations/hero-cloak.svg" alt="Minimal portrait outline before and after protection, looking identical to human eyes while carrying a soft protective wave." width="560" height="360">
+          <figcaption>Your photo still looks like you, while AI face-swap tools lose their grip.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Three simple steps -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <h2>Three simple steps</h2>
+          <p>No sign-up and no saved history. Protect a portrait in under a minute.</p>
+        </div>
+
+        <ol class="grid-3 step-list">
+          <li class="card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Upload a portrait</h3>
+            <p>Select a clear, front-facing JPG or PNG photo of one person.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Pick a protection level</h3>
+            <p>Choose Low, Mid, or High to balance how natural it looks with how strongly it protects.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Download and share</h3>
+            <p>Compare before and after, then save your clean PNG copy to post online.</p>
+          </li>
+        </ol>
+
+        <!-- REPLACEABLE IMAGE SLOT -->
+        <div class="diagram-block">
+          <figure class="media-slot media-slot--tinted">
+            <img src="/static/assets/illustrations/step-flow.svg" alt="Three-step workflow diagram: upload portrait, pick protection level, and download safe PNG with metadata removed." width="840" height="210">
+            <figcaption>Upload, choose a level, and download a clean PNG ready for social media.</figcaption>
+          </figure>
+        </div>
+
+        <!-- REPLACEABLE IMAGE SLOT -->
+        <div class="diagram-block">
+          <figure class="media-slot media-slot--tinted">
+            <img src="/static/assets/illustrations/faceswap-blocked.svg" alt="Comparison showing an unprotected photo allowing an AI face-swap to match you, while an APIPS protected photo causes the face-swap to fail." width="840" height="340">
+            <figcaption>How the invisible layer stops face-swap tools from copying your identity.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three protection levels -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Choose your protection level</h2>
+          <p>Lighter settings preserve every fine detail; stronger settings hold up better after heavy resizing or editing.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Low</h3>
+            <p>Closest to your original photo. Best when crisp visual detail is your top priority.</p>
+            <div class="level-meter">
+              <div class="meter-row">
+                <div class="meter-label"><span>Visual closeness</span><strong>Highest</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 96%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Protection strength</span><strong>Light</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 55%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--featured">
+            <h3>Mid</h3>
+            <p>Balanced for everyday posting. Natural look with reliable protection after social compression.</p>
+            <div class="level-meter">
+              <div class="meter-row">
+                <div class="meter-label"><span>Visual closeness</span><strong>Very high</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 84%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Protection strength</span><strong>Strong</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 82%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>High</h3>
+            <p>Strongest shield for public profiles. Built to resist tighter compression and resizing.</p>
+            <div class="level-meter">
+              <div class="meter-row">
+                <div class="meter-label"><span>Visual closeness</span><strong>High</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 72%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Protection strength</span><strong>Maximum</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width: 96%;"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Short privacy promise -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <h2>Privacy built in from the start</h2>
+          <p>Your photo is processed briefly in memory and erased the moment you download it.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="6" width="16" height="12" rx="2"/>
+                <path d="M8 10h8M8 14h5"/>
+              </svg>
+            </div>
+            <h3>Memory only</h3>
+            <p>Uploaded and protected photos stay strictly in temporary RAM and are never written to disk.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 3.2v5.6c0 4.8-3.4 8.4-8 9.7-4.6-1.3-8-4.9-8-9.7V6.2L12 3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Deleted automatically</h3>
+            <p>Job data is wiped right after download, or automatically after 10 minutes if left open.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h4l2-2h4l2 2h4v12H4V7z"/>
+                <path d="M9.5 11.5l5 5M14.5 11.5l-5 5"/>
+              </svg>
+            </div>
+            <h3>Hidden details stripped</h3>
+            <p>Hidden camera, device, and location details are removed from every protected download.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest note about limits -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>An honest note on limits</h2>
+          <p>APIPS lowers the risk of face-swapping, but no single defense can guarantee total immunity.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>What APIPS cannot protect</h3>
+            <p>It works only on static portraits you protect before posting. It cannot protect live video calls, photos already online, or heavy AI filters that completely redraw a face.</p>
+          </article>
+
+          <article class="card">
+            <h3>Best practices for your photo</h3>
+            <p>Use a clear, front-facing portrait of one person, and upload the downloaded PNG directly instead of re-saving it repeatedly as a low-quality JPG.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section cta-band">
+      <div class="container cta-inner">
+        <h2>Ready to protect your portrait?</h2>
+        <p class="lead">Try APIPS right now in memory, or review our full evaluation benchmarks.</p>
+        <div class="cta-actions">
+          <a class="btn btn--primary" href="/protect">Protect a photo</a>
+          <a class="btn btn--secondary" href="/results">View evaluation results</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a class="brand" href="/">
+          <img src="/static/assets/logo.svg" alt="" width="28" height="28" aria-hidden="true">
+          <span>APIPS</span>
+        </a>
+        <p>Capstone Project · FPT University, Ho Chi Minh City · Supervisor: Trần Văn Ninh</p>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/protect">Protect</a></li>
+        <li><a href="/results">Results</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

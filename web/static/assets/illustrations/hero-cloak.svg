@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none" role="img" aria-label="Before and after portrait outline showing invisible protection">
+  <title>Portrait before and after APIPS protection</title>
+
+  <!-- Soft backdrop -->
+  <rect width="560" height="360" rx="16" fill="#FAF9F6"/>
+
+  <!-- Left panel: Original portrait -->
+  <rect x="24" y="28" width="228" height="272" rx="14" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.5"/>
+  <text x="138" y="60" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#464E49">Original portrait</text>
+
+  <!-- Minimal face outline (left) -->
+  <circle cx="138" cy="170" r="76" fill="#FAF9F6" stroke="#E5E2DC" stroke-width="1.25"/>
+  <!-- Shoulders -->
+  <path d="M84 226C95 204 114 195 138 195C162 195 181 204 192 226" stroke="#1F2421" stroke-width="2" stroke-linecap="round"/>
+  <!-- Head oval -->
+  <path d="M138 118C118 118 106 134 106 156C106 180 120 198 138 198C156 198 170 180 170 156C170 134 158 118 138 118Z" fill="#FFFFFF" stroke="#1F2421" stroke-width="2"/>
+  <!-- Hairline curve -->
+  <path d="M108 148C114 132 126 125 138 125C150 125 162 132 168 148" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Minimal calm facial features -->
+  <circle cx="126" cy="157" r="2.2" fill="#1F2421"/>
+  <circle cx="150" cy="157" r="2.2" fill="#1F2421"/>
+  <path d="M138 158V168" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M129 177C134 181 142 181 147 177" stroke="#1F2421" stroke-width="1.7" stroke-linecap="round"/>
+
+  <text x="138" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5D6660">Open to AI copying</text>
+
+  <!-- Center arrow -->
+  <path d="M262 164H294" stroke="#4E6E58" stroke-width="2" stroke-linecap="round"/>
+  <path d="M287 157L295 164L287 171" stroke="#4E6E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right panel: Protected portrait -->
+  <rect x="308" y="28" width="228" height="272" rx="14" fill="#F2F4F0" stroke="#C5D4C9" stroke-width="1.75"/>
+  <text x="422" y="60" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#3D5745">Protected with APIPS</text>
+
+  <!-- Subtle invisible shield field -->
+  <circle cx="422" cy="170" r="78" fill="#E6ECE6" stroke="#89A290" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <!-- Soft protective wave lines -->
+  <path d="M352 146C374 136 398 156 422 146C446 136 470 156 492 146" stroke="#89A290" stroke-width="1.35" stroke-linecap="round" opacity="0.75"/>
+  <path d="M348 170C372 160 398 180 422 170C446 160 472 180 496 170" stroke="#4E6E58" stroke-width="1.45" stroke-linecap="round" opacity="0.65"/>
+  <path d="M354 194C376 184 398 204 422 194C446 184 468 204 490 194" stroke="#89A290" stroke-width="1.35" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Identical calm face outline (right) -->
+  <path d="M368 226C379 204 398 195 422 195C446 195 465 204 476 226" stroke="#1F2421" stroke-width="2" stroke-linecap="round"/>
+  <path d="M422 118C402 118 390 134 390 156C390 180 404 198 422 198C440 198 454 180 454 156C454 134 442 118 422 118Z" fill="#FAF9F6" fill-opacity="0.88" stroke="#1F2421" stroke-width="2"/>
+  <path d="M392 148C398 132 410 125 422 125C434 125 446 132 452 148" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="410" cy="157" r="2.2" fill="#1F2421"/>
+  <circle cx="434" cy="157" r="2.2" fill="#1F2421"/>
+  <path d="M422 158V168" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M413 177C418 181 426 181 431 177" stroke="#1F2421" stroke-width="1.7" stroke-linecap="round"/>
+
+  <!-- Small shield checkmark on frame corner -->
+  <circle cx="484" cy="108" r="16" fill="#4E6E58"/>
+  <path d="M477.5 108.5L482 113L491 104" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="422" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#3D5745">Looks identical to people</text>
+
+  <!-- Bottom note -->
+  <text x="280" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5D6660">The subtle layer stays invisible to human eyes while confusing face-swap models.</text>
+</svg>
