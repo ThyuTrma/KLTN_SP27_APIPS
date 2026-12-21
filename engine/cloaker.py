@@ -147,3 +147,4 @@ def protect_image(
         "runtime_s": round(elapsed, 4),
         "cos_surrogate": round(cos_surrogate, 4),
     }
+    return protected_rgb, meta
