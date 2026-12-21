@@ -1,20 +1,31 @@
-# APIPS — Adversarial Perturbation-based Image Protection System
+APIPS — Adversarial Perturbation-based Image Protection System
 
 Hệ thống bảo vệ ảnh chân dung bằng nhiễu đối kháng chống Deepfake Face-Swap (Khóa luận Tốt nghiệp — Nhóm G2, FPT University HCMC).
 
-## Cấu trúc thư mục
-- `engine/` — Lõi tạo nhiễu PyTorch + ArcFace (TV2 phụ trách).
-- `eval/` — Bộ đo chỉ số chất lượng ảnh (`metrics.py`) và biến đổi ảnh (`transforms.py`) (TV3 phụ trách).
-- `web/` — Ứng dụng web động đầy đủ bằng **FastAPI + Vanilla HTML/CSS/JS** (Home, Protect, Results), xử lý 100% trong RAM, xóa sạch EXIF, hàng đợi job + rate-limit, đọc CSV kết quả (xem chi tiết tại [web/README.md](web/README.md)).
-- `tests/` — Kiểm thử cho phần metrics & transforms.
+Cấu trúc thư mục
 
-## Chạy nhanh ứng dụng web (Mock Mode)
+• engine/ — Lõi tạo nhiễu đối kháng PyTorch + ArcFace (w600k_r50) (TV2 phụ trách):
+	• Hỗ trợ đầy đủ 4 chế độ cấu hình qua hàm chuẩn protect_image(img_rgb, level="mid", seed=0):
+		• low (eps = 4.5/255, 60 bước): Ưu tiên độ mịn tối đa của ảnh gốc.
+		• mid (eps = 6.5/255, 90 bước, bật EoT): Cân bằng giữa độ tự nhiên và khả năng kháng nén mạng xã hội.
+		• high (eps = 8.5/255, 120 bước, bật EoT): Bảo vệ tối đa trước các bộ ghép mặt và tiền xử lý ảnh.
+		• pgd_plain (eps = 6.5/255, 90 bước, tắt EoT/LPIPS/\(v_{null}\)): Nhánh đối chứng chuẩn phục vụ Ablation Study.
+	• Tích hợp Expectation over Transformation (EoT) chống resize/nén JPEG, Orthogonal Null Vector (\(v_{null}\)), Spatial/Texture Masking (tập trung nhiễu vùng da, làm mờ viền) và tối ưu thị giác LPIPS + Total Variation.
+	• Tự động giới hạn cạnh dài ảnh đầu vào ≤ 1024 px để chống tràn VRAM và cảnh báo góc nghiêng khuôn mặt (pose_warning) từ 5 điểm landmarks.
+• baselines/ — Các nhánh đối chứng khoa học (TV2 phụ trách):
+	• pgd_plain.py: Wrapper chạy độc lập thuật toán PGD cơ bản không EoT.
+	• fawkes_colab/fawkes_baseline.ipynb: Notebook chạy độc lập thuật toán Fawkes v1.0 trên Google Colab (sử dụng bản binary lưu trữ từ Internet Archive để khắc phục việc máy chủ UChicago ngừng hoạt động, hỗ trợ chạy hàng loạt có checkpoint/resume).
+• eval/ — Bộ đo chỉ số chất lượng ảnh (metrics.py) và biến đổi ảnh (transforms.py) (TV3 phụ trách).
+• web/ — Ứng dụng web động đầy đủ bằng FastAPI + Vanilla HTML/CSS/JS (Home, Protect, Results), xử lý 100% trong RAM, xóa sạch EXIF, hàng đợi job + rate-limit, đọc CSV kết quả (xem chi tiết tại web/README.md).
+• tests/ — Kiểm thử cho phần metrics & transforms.
 
-```powershell
+Cài đặt & Chạy ứng dụng Web
+
+bash
 cd D:\KLTN_IA\APIPS
 uv sync --extra dev
 cd D:\KLTN_IA\APIPS\web
 ..\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --no-access-log
-```
-
-Mở trình duyệt tại **http://127.0.0.1:8000**.
+Hãy thận trọng khi sử dụng mã.
+(Lưu ý: Ở lần chạy đầu tiên với lõi AI thật, hệ thống sẽ tự động tải trọng số buffalo_l / w600k_r50 và LPIPS về thư mục cache).
+Mở trình duyệt tại http://127.0.0.1:8000.
