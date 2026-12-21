@@ -14,6 +14,11 @@ dependencies = [
     "scipy>=1.14.0",
     "pandas>=2.2.0",
     "matplotlib>=3.9.0",
+    "onnx>=1.24.0",
+    "onnx2torch>=1.5.15",
+    "insightface>=2.2",
+    "lpips>=0.1.4",
+    "onnxruntime-gpu>=1.32.0",
 ]
 
 [project.optional-dependencies]
