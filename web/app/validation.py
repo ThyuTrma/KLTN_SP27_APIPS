@@ -49,26 +49,37 @@ class FaceDetector(Protocol):
         """Return clear primary face boxes ``(x, y, w, h)`` detected in an RGB uint8 image."""
 
 
-class OpenCVFaceDetector:
-    """Lightweight built-in face detector supporting OpenCV 4 (Haar), OpenCV 5 (YuNet), and a zero-weight fallback.
+DEFAULT_YUNET_PATH = (
+    __import__("pathlib").Path(__file__).resolve().parent.parent / "data" / "face_detection_yunet_2023mar.onnx"
+)
 
-    - On OpenCV 4.x: uses the bundled Haar frontal-face cascade.
-    - On OpenCV 5.x when ``APIPS_YUNET_MODEL`` points to a YuNet ONNX file: uses ``cv2.FaceDetectorYN``.
-    - Otherwise (offline mock mode without ONNX weights): uses a lightweight YCrCb skin-region
-      portrait heuristic so the app starts cleanly with zero extra downloads, while still
-      rejecting blank/non-portrait images (0 faces) and clearly separated multi-face portraits (>1 faces).
+
+class OpenCVFaceDetector:
+    """Thread-safe neural face detector using OpenCV YuNet (ONNX, ~227 KB), with OpenCV 4 Haar fallback.
+
+    Uses OpenCV's official YuNet human face detector (``cv2.FaceDetectorYN``) so animals
+    (dogs, cats, birds) and non-face photos are reliably rejected with 0 faces.
     """
 
-    def __init__(self, yunet_model_path: str | None = None) -> None:
+    def __init__(self, yunet_model_path: str | None = None, score_threshold: float = 0.78) -> None:
+        import threading
+        from pathlib import Path
+
+        self._lock = threading.Lock()
         self._cascade = None
         self._yunet = None
-        self._yunet_path = yunet_model_path
+        self.score_threshold = float(score_threshold)
 
-        if yunet_model_path and hasattr(cv2, "FaceDetectorYN"):
-            from pathlib import Path
-
-            if Path(yunet_model_path).is_file():
-                self._yunet = cv2.FaceDetectorYN.create(yunet_model_path, "", (320, 320), 0.65, 0.3, 50)
+        candidate = Path(yunet_model_path) if yunet_model_path else DEFAULT_YUNET_PATH
+        if candidate.is_file() and hasattr(cv2, "FaceDetectorYN"):
+            self._yunet = cv2.FaceDetectorYN.create(
+                str(candidate),
+                "",
+                (320, 320),
+                self.score_threshold,
+                0.3,
+                50,
+            )
 
         if self._yunet is None and hasattr(cv2, "CascadeClassifier") and hasattr(cv2, "data"):
             cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
@@ -76,64 +87,53 @@ class OpenCVFaceDetector:
             if not clf.empty():
                 self._cascade = clf
 
+        if self._yunet is None and self._cascade is None:
+            raise RuntimeError(
+                f"No neural face detector found (missing {candidate}). "
+                "Place face_detection_yunet_2023mar.onnx in web/data/ or set APIPS_DETECTOR=insightface."
+            )
+
     @staticmethod
-    def _filter_primary(boxes: list[tuple[int, int, int, int]]) -> FaceDetectionSummary:
+    def _filter_primary(boxes: list[tuple[int, int, int, int]], img_w: int, img_h: int) -> FaceDetectionSummary:
         if not boxes:
             return FaceDetectionSummary(primary_face_count=0, boxes=())
-        max_area = max(max(1, bw * bh) for (_, _, bw, bh) in boxes)
-        primary = tuple(b for b in boxes if (b[2] * b[3]) >= 0.28 * max_area)
-        return FaceDetectionSummary(primary_face_count=len(primary), boxes=primary)
-
-    def _detect_fallback(self, img_rgb: np.ndarray) -> FaceDetectionSummary:
-        """Zero-weight YCrCb skin-region heuristic for OpenCV 5 mock mode without ONNX weights."""
-        h, w = img_rgb.shape[:2]
-        if float(np.std(img_rgb)) < 6.0:
+        min_side = max(24, int(min(img_w, img_h) * 0.05))
+        valid = [b for b in boxes if b[2] >= min_side and b[3] >= min_side]
+        if not valid:
             return FaceDetectionSummary(primary_face_count=0, boxes=())
-
-        ycrcb = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2YCrCb)
-        mask = cv2.inRange(ycrcb, np.array([30, 133, 77], dtype=np.uint8), np.array([255, 173, 127], dtype=np.uint8))
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
-        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
-
-        num_labels, _, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
-        min_area = max(400, int(0.015 * h * w))
-        boxes: list[tuple[int, int, int, int]] = []
-        for idx in range(1, num_labels):
-            x, y, bw, bh, area = (int(v) for v in stats[idx])
-            if area < min_area:
-                continue
-            aspect = bw / max(1, bh)
-            if 0.35 <= aspect <= 2.2:
-                boxes.append((x, y, bw, bh))
-        return self._filter_primary(boxes)
+        max_area = max(max(1, bw * bh) for (_, _, bw, bh) in valid)
+        primary = tuple(b for b in valid if (b[2] * b[3]) >= 0.25 * max_area)
+        return FaceDetectionSummary(primary_face_count=len(primary), boxes=primary)
 
     def detect(self, img_rgb: np.ndarray) -> FaceDetectionSummary:
         h, w = img_rgb.shape[:2]
         if self._yunet is not None:
             bgr = np.ascontiguousarray(img_rgb[:, :, ::-1])
-            self._yunet.setInputSize((w, h))
-            _, faces = self._yunet.detect(bgr)
+            with self._lock:
+                self._yunet.setInputSize((w, h))
+                _, faces = self._yunet.detect(bgr)
             if faces is None or len(faces) == 0:
                 return FaceDetectionSummary(primary_face_count=0, boxes=())
-            boxes = [(int(f[0]), int(f[1]), int(f[2]), int(f[3])) for f in faces]
-            return self._filter_primary(boxes)
+            boxes = [
+                (int(f[0]), int(f[1]), int(f[2]), int(f[3]))
+                for f in faces
+                if float(f[-1]) >= self.score_threshold
+            ]
+            return self._filter_primary(boxes, w, h)
 
-        if self._cascade is not None:
-            gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
-            gray = cv2.equalizeHist(gray)
-            min_dim = max(36, int(min(h, w) * 0.08))
-            raw = self._cascade.detectMultiScale(
-                gray,
-                scaleFactor=1.1,
-                minNeighbors=5,
-                minSize=(min_dim, min_dim),
-                flags=cv2.CASCADE_SCALE_IMAGE,
-            )
-            boxes = [tuple(int(v) for v in b) for b in raw]
-            return self._filter_primary(boxes)
-
-        return self._detect_fallback(img_rgb)
+        assert self._cascade is not None
+        gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
+        gray = cv2.equalizeHist(gray)
+        min_dim = max(36, int(min(h, w) * 0.08))
+        raw = self._cascade.detectMultiScale(
+            gray,
+            scaleFactor=1.1,
+            minNeighbors=6,
+            minSize=(min_dim, min_dim),
+            flags=cv2.CASCADE_SCALE_IMAGE,
+        )
+        boxes = [tuple(int(v) for v in b) for b in raw]
+        return self._filter_primary(boxes, w, h)
 
 
 class InsightFaceDetector:

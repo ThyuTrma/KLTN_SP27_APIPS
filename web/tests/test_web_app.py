@@ -263,3 +263,18 @@ def test_results_endpoint_parses_real_csv(tmp_path: Path):
         assert apips_row["psr_whitebox"] == pytest.approx(100.0)
         apips_rob = next(r for r in data["robustness_rows"] if r["method"] == "APIPS (Mid)")
         assert apips_rob["conditions"]["jpeg"] == pytest.approx(100.0)
+
+
+def test_real_yunet_rejects_cat_and_accepts_single_human():
+    from skimage import data
+
+    from app.validation import OpenCVFaceDetector
+
+    det = OpenCVFaceDetector()
+    cat = np.ascontiguousarray(data.cat())
+    human = np.ascontiguousarray(data.astronaut())
+    two_humans = np.concatenate([human, human], axis=1)
+
+    assert det.detect(cat).primary_face_count == 0
+    assert det.detect(human).primary_face_count == 1
+    assert det.detect(two_humans).primary_face_count == 2
