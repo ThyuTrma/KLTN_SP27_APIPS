@@ -51,3 +51,6 @@ explicit = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = [
+    "smoke: real-model smoke tests (auto-skip when weights or sample assets are missing)",
+]

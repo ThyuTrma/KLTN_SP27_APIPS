@@ -11,6 +11,8 @@ from eval.metrics import (
     cosine_similarity,
     make_perturbation_vis,
 )
+from eval.restoration import GFPGANRestorer, GFPGANWrapper
+from eval.swappers import InSwapper128, InsightFaceSwapper, SimSwapSwapper
 from eval.transforms import (
     TRANSFORM_REGISTRY,
     apply_bilateral,
@@ -21,7 +23,12 @@ from eval.transforms import (
 )
 
 __all__ = [
+    "GFPGANRestorer",
+    "GFPGANWrapper",
+    "InSwapper128",
+    "InsightFaceSwapper",
     "LPIPSMetric",
+    "SimSwapSwapper",
     "TRANSFORM_REGISTRY",
     "apply_bilateral",
     "apply_gaussian_blur",

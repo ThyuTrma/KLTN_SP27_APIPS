@@ -9,7 +9,16 @@ __pycache__/
 # Datasets & Protected face images (NEVER commit real faces)
 data/raw/
 data/protected/
+data/*.jpg
+data/*.jpeg
+data/*.png
 weights/
+
+# Model weights & swapper checkpoints (NEVER commit large binaries)
+models/*
+!models/README.md
+*.onnx
+*.pth
 
 # Local OS / IDE / Tooling
 .DS_Store
