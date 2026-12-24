@@ -1,59 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none" role="img" aria-label="Before and after portrait outline showing invisible protection">
-  <title>Portrait before and after APIPS protection</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none" role="img" aria-label="Abstract dark vault security radar surrounding a minimal portrait outline shielded by a glowing mint arc">
+  <title>APIPS Identity Vault Radar</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .radar-sweep {
+        transform-origin: 300px 212px;
+        animation: vaultSweep 12s linear infinite;
+      }
+      @keyframes vaultSweep {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    }
+  </style>
+  <defs>
+    <radialGradient id="mintGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A2F6F5" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#858DF9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#200F0A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweepGrad" x1="300" y1="68" x2="438" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A2F6F5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A2F6F5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Soft backdrop -->
-  <rect width="560" height="360" rx="16" fill="#FAF9F6"/>
+  <!-- Deep Plum vault canvas -->
+  <rect width="600" height="440" rx="8" fill="#2B2538"/>
 
-  <!-- Left panel: Original portrait -->
-  <rect x="24" y="28" width="228" height="272" rx="14" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.5"/>
-  <text x="138" y="60" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#464E49">Original portrait</text>
+  <!-- Subtle atmospheric glow -->
+  <circle cx="300" cy="212" r="176" fill="url(#mintGlow)"/>
 
-  <!-- Minimal face outline (left) -->
-  <circle cx="138" cy="170" r="76" fill="#FAF9F6" stroke="#E5E2DC" stroke-width="1.25"/>
-  <!-- Shoulders -->
-  <path d="M84 226C95 204 114 195 138 195C162 195 181 204 192 226" stroke="#1F2421" stroke-width="2" stroke-linecap="round"/>
-  <!-- Head oval -->
-  <path d="M138 118C118 118 106 134 106 156C106 180 120 198 138 198C156 198 170 180 170 156C170 134 158 118 138 118Z" fill="#FFFFFF" stroke="#1F2421" stroke-width="2"/>
-  <!-- Hairline curve -->
-  <path d="M108 148C114 132 126 125 138 125C150 125 162 132 168 148" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
-  <!-- Minimal calm facial features -->
-  <circle cx="126" cy="157" r="2.2" fill="#1F2421"/>
-  <circle cx="150" cy="157" r="2.2" fill="#1F2421"/>
-  <path d="M138 158V168" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M129 177C134 181 142 181 147 177" stroke="#1F2421" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Concentric Warm Sand & Iris radar rings -->
+  <circle cx="300" cy="212" r="168" stroke="#E3CCC0" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="300" cy="212" r="132" stroke="#E3CCC0" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 5"/>
+  <circle cx="300" cy="212" r="96" stroke="#858DF9" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="300" cy="212" r="62" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.32" stroke-width="1"/>
 
-  <text x="138" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5D6660">Open to AI copying</text>
+  <!-- Radar crosshair hairlines -->
+  <line x1="116" y1="212" x2="484" y2="212" stroke="#E3CCC0" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="300" y1="36" x2="300" y2="388" stroke="#E3CCC0" stroke-opacity="0.14" stroke-width="1"/>
 
-  <!-- Center arrow -->
-  <path d="M262 164H294" stroke="#4E6E58" stroke-width="2" stroke-linecap="round"/>
-  <path d="M287 157L295 164L287 171" stroke="#4E6E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing Mint Keyhole sweep sector -->
+  <g class="radar-sweep">
+    <path d="M300 212L300 80A132 132 0 0 1 424 166Z" fill="url(#sweepGrad)"/>
+    <!-- Crisp Mint arc -->
+    <path d="M300 80A132 132 0 0 1 424 166" stroke="#A2F6F5" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Leading radar node -->
+    <circle cx="424" cy="166" r="5" fill="#A2F6F5"/>
+    <circle cx="424" cy="166" r="11" stroke="#A2F6F5" stroke-opacity="0.35" stroke-width="1.2"/>
+  </g>
+  <!-- Secondary Iris counter-arc -->
+  <path d="M188 282A132 132 0 0 1 174 176" stroke="#858DF9" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Right panel: Protected portrait -->
-  <rect x="308" y="28" width="228" height="272" rx="14" fill="#F2F4F0" stroke="#C5D4C9" stroke-width="1.75"/>
-  <text x="422" y="60" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#3D5745">Protected with APIPS</text>
+  <!-- Soft perturbation wave ripples inside inner ring -->
+  <path d="M244 198C262 190 282 206 300 198C318 190 338 206 356 198" stroke="#A2F6F5" stroke-opacity="0.5" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M242 222C262 214 282 230 300 222C318 214 338 230 358 222" stroke="#858DF9" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
 
-  <!-- Subtle invisible shield field -->
-  <circle cx="422" cy="170" r="78" fill="#E6ECE6" stroke="#89A290" stroke-width="1.25" stroke-dasharray="4 4"/>
-  <!-- Soft protective wave lines -->
-  <path d="M352 146C374 136 398 156 422 146C446 136 470 156 492 146" stroke="#89A290" stroke-width="1.35" stroke-linecap="round" opacity="0.75"/>
-  <path d="M348 170C372 160 398 180 422 170C446 160 472 180 496 170" stroke="#4E6E58" stroke-width="1.45" stroke-linecap="round" opacity="0.65"/>
-  <path d="M354 194C376 184 398 204 422 194C446 184 468 204 490 194" stroke="#89A290" stroke-width="1.35" stroke-linecap="round" opacity="0.75"/>
+  <!-- Central minimal human portrait outline (Cream Mist) -->
+  <path d="M266 254C274 238 286 232 300 232C314 232 326 238 334 254" stroke="#FCFAF9" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M300 172C284 172 275 185 275 203C275 222 286 235 300 235C314 235 325 222 325 203C325 185 316 172 300 172Z" fill="#200F0A" stroke="#FCFAF9" stroke-width="1.8"/>
+  <circle cx="290" cy="202" r="1.9" fill="#FCFAF9"/>
+  <circle cx="310" cy="202" r="1.9" fill="#FCFAF9"/>
+  <path d="M300 203V211" stroke="#FCFAF9" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M293 219C297 222 303 222 307 219" stroke="#FCFAF9" stroke-width="1.5" stroke-linecap="round"/>
 
-  <!-- Identical calm face outline (right) -->
-  <path d="M368 226C379 204 398 195 422 195C446 195 465 204 476 226" stroke="#1F2421" stroke-width="2" stroke-linecap="round"/>
-  <path d="M422 118C402 118 390 134 390 156C390 180 404 198 422 198C440 198 454 180 454 156C454 134 442 118 422 118Z" fill="#FAF9F6" fill-opacity="0.88" stroke="#1F2421" stroke-width="2"/>
-  <path d="M392 148C398 132 410 125 422 125C434 125 446 132 452 148" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="410" cy="157" r="2.2" fill="#1F2421"/>
-  <circle cx="434" cy="157" r="2.2" fill="#1F2421"/>
-  <path d="M422 158V168" stroke="#1F2421" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M413 177C418 181 426 181 431 177" stroke="#1F2421" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Static secondary radar nodes -->
+  <circle cx="174" cy="176" r="4" fill="#858DF9"/>
+  <circle cx="372" cy="318" r="3.5" fill="#E3CCC0" fill-opacity="0.65"/>
 
-  <!-- Small shield checkmark on frame corner -->
-  <circle cx="484" cy="108" r="16" fill="#4E6E58"/>
-  <path d="M477.5 108.5L482 113L491 104" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Monospace telemetry footer pill capsules (rx=14 ry=14 for true pill geometry) -->
+  <rect x="28" y="388" width="168" height="28" rx="14" ry="14" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.32"/>
+  <circle cx="46" cy="402" r="3.5" fill="#A2F6F5"/>
+  <text x="58" y="406" font-family="JetBrains Mono, monospace" font-size="11" font-weight="300" letter-spacing="0.8" fill="#FCFAF9">RAM-ONLY VAULT</text>
 
-  <text x="422" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#3D5745">Looks identical to people</text>
-
-  <!-- Bottom note -->
-  <text x="280" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5D6660">The subtle layer stays invisible to human eyes while confusing face-swap models.</text>
+  <rect x="410" y="388" width="162" height="28" rx="14" ry="14" fill="#200F0A" stroke="#858DF9" stroke-opacity="0.55"/>
+  <circle cx="428" cy="402" r="3.5" fill="#858DF9"/>
+  <text x="440" y="406" font-family="JetBrains Mono, monospace" font-size="11" font-weight="300" letter-spacing="0.8" fill="#B6BBFB">EXIF STRIPPED</text>
 </svg>

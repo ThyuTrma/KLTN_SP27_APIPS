@@ -1,69 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" fill="none" role="img" aria-label="Diagram comparing an unprotected photo where AI face-swap succeeds versus an APIPS protected photo where AI face-swap fails">
   <title>How APIPS blocks AI face-swap attempts</title>
 
-  <rect width="840" height="340" rx="14" fill="#FAF9F6"/>
+  <rect width="840" height="340" rx="8" fill="#200F0A"/>
 
   <!-- Top Track: Without APIPS -->
-  <rect x="24" y="24" width="792" height="134" rx="12" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.5"/>
-  <text x="44" y="50" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#5D6660">Without protection</text>
+  <rect x="24" y="24" width="792" height="134" rx="8" fill="#2B2538" stroke="#E3CCC0" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="44" y="49" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="300" letter-spacing="0.8" fill="#A69F9D">WITHOUT PROTECTION</text>
 
-  <!-- Node 1A: Original Photo -->
-  <rect x="44" y="66" width="164" height="72" rx="10" fill="#FAF9F6" stroke="#D5D1C8" stroke-width="1.2"/>
-  <circle cx="80" cy="102" r="18" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.6"/>
-  <circle cx="75" cy="99" r="1.6" fill="#1F2421"/>
-  <circle cx="85" cy="99" r="1.6" fill="#1F2421"/>
-  <path d="M75 107C78 109.5 82 109.5 85 107" stroke="#1F2421" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="110" y="99" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1F2421">Original</text>
-  <text x="110" y="115" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#5D6660">portrait</text>
+  <!-- Node 1A -->
+  <rect x="44" y="66" width="164" height="72" rx="4" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.28"/>
+  <circle cx="80" cy="102" r="18" fill="#2B2538" stroke="#FCFAF9" stroke-width="1.5"/>
+  <circle cx="75" cy="99" r="1.5" fill="#FCFAF9"/>
+  <circle cx="85" cy="99" r="1.5" fill="#FCFAF9"/>
+  <path d="M75 107C78 109.5 82 109.5 85 107" stroke="#FCFAF9" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="110" y="99" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#FCFAF9">Original</text>
+  <text x="110" y="115" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#A69F9D">portrait</text>
 
-  <path d="M216 102H270" stroke="#9EA5A0" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M263 96L271 102L263 108" stroke="#9EA5A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216 102H270" stroke="#A69F9D" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M263 96L271 102L263 108" stroke="#A69F9D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Node 2A: AI Face-Swap Tool -->
-  <rect x="280" y="66" width="210" height="72" rx="10" fill="#FAF9F6" stroke="#D5D1C8" stroke-width="1.2"/>
-  <text x="385" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1F2421">AI face-swap tool</text>
-  <text x="385" y="116" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#5D6660">Reads true facial identity</text>
+  <!-- Node 2A -->
+  <rect x="280" y="66" width="210" height="72" rx="4" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.28"/>
+  <text x="385" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#FCFAF9">AI face-swap tool</text>
+  <text x="385" y="116" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#A69F9D">Reads true facial identity</text>
 
-  <path d="M498 102H552" stroke="#9EA5A0" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M545 96L553 102L545 108" stroke="#9EA5A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M498 102H552" stroke="#A69F9D" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M545 96L553 102L545 108" stroke="#A69F9D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Node 3A: Swap succeeds (risk) -->
-  <rect x="562" y="66" width="232" height="72" rx="10" fill="#F9F1EE" stroke="#E0C4BC" stroke-width="1.4"/>
-  <circle cx="598" cy="102" r="18" fill="#FFFFFF" stroke="#8F4A3B" stroke-width="1.6"/>
-  <circle cx="593" cy="99" r="1.6" fill="#8F4A3B"/>
-  <circle cx="603" cy="99" r="1.6" fill="#8F4A3B"/>
-  <path d="M593 107C596 109.5 600 109.5 603 107" stroke="#8F4A3B" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="628" y="99" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#783B2E">Identity copied</text>
-  <text x="628" y="116" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#8F4A3B">Face-swap matches you</text>
+  <!-- Node 3A: Identity copied -->
+  <rect x="562" y="66" width="232" height="72" rx="4" fill="#3B2020" stroke="#E09488" stroke-opacity="0.55"/>
+  <circle cx="598" cy="102" r="18" fill="#200F0A" stroke="#F4A89C" stroke-width="1.5"/>
+  <path d="M592 96L604 108M604 96L592 108" stroke="#F4A89C" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="628" y="99" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#FCFAF9">Identity copied</text>
+  <text x="628" y="116" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F4A89C">Face-swap matches you</text>
 
   <!-- Bottom Track: Protected with APIPS -->
-  <rect x="24" y="180" width="792" height="136" rx="12" fill="#F2F4F0" stroke="#C5D4C9" stroke-width="1.75"/>
-  <text x="44" y="206" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#3D5745">Protected with APIPS</text>
+  <rect x="24" y="180" width="792" height="136" rx="8" fill="#4D3F3B" stroke="#A2F6F5" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="44" y="205" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="300" letter-spacing="0.8" fill="#A2F6F5">PROTECTED WITH APIPS</text>
 
-  <!-- Node 1B: Protected Photo -->
-  <rect x="44" y="222" width="164" height="74" rx="10" fill="#FFFFFF" stroke="#C5D4C9" stroke-width="1.4"/>
-  <circle cx="80" cy="259" r="18" fill="#E6ECE6" stroke="#4E6E58" stroke-width="1.6"/>
-  <circle cx="75" cy="256" r="1.6" fill="#1F2421"/>
-  <circle cx="85" cy="256" r="1.6" fill="#1F2421"/>
-  <path d="M75 264C78 266.5 82 266.5 85 264" stroke="#1F2421" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="110" y="256" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1F2421">Protected</text>
-  <text x="110" y="272" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#3D5745">looks normal</text>
+  <!-- Node 1B -->
+  <rect x="44" y="222" width="164" height="74" rx="4" fill="#200F0A" stroke="#A2F6F5" stroke-opacity="0.45"/>
+  <circle cx="80" cy="259" r="18" fill="#2B2538" stroke="#A2F6F5" stroke-width="1.6"/>
+  <circle cx="75" cy="256" r="1.5" fill="#FCFAF9"/>
+  <circle cx="85" cy="256" r="1.5" fill="#FCFAF9"/>
+  <path d="M75 264C78 266.5 82 266.5 85 264" stroke="#FCFAF9" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="110" y="256" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#FCFAF9">Protected</text>
+  <text x="110" y="272" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#A2F6F5">looks normal</text>
 
-  <path d="M216 259H270" stroke="#4E6E58" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M263 253L271 259L263 265" stroke="#4E6E58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216 259H270" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M263 253L271 259L263 265" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Node 2B: AI Face-Swap Tool disrupted -->
-  <rect x="280" y="222" width="210" height="74" rx="10" fill="#FFFFFF" stroke="#C5D4C9" stroke-width="1.4"/>
-  <text x="385" y="254" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1F2421">AI face-swap tool</text>
-  <text x="385" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#3D5745">Reads disrupted signal</text>
+  <!-- Node 2B -->
+  <rect x="280" y="222" width="210" height="74" rx="4" fill="#200F0A" stroke="#858DF9" stroke-opacity="0.6"/>
+  <text x="385" y="254" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#FCFAF9">AI face-swap tool</text>
+  <text x="385" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#B6BBFB">Reads disrupted signal</text>
 
-  <path d="M498 259H552" stroke="#4E6E58" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <path d="M545 253L553 259L545 265" stroke="#4E6E58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M498 259H552" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M545 253L553 259L545 265" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Node 3B: Swap fails -->
-  <rect x="562" y="222" width="232" height="74" rx="10" fill="#E6ECE6" stroke="#4E6E58" stroke-width="1.6"/>
-  <circle cx="598" cy="259" r="18" fill="#4E6E58"/>
-  <path d="M591 259.5L596 264.5L606 254" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="628" y="256" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1F2421">Face-swap blocked</text>
-  <text x="628" y="272" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#3D5745">Output no longer matches</text>
+  <!-- Node 3B: Blocked -->
+  <rect x="562" y="222" width="232" height="74" rx="4" fill="#200F0A" stroke="#A2F6F5" stroke-width="1.5"/>
+  <circle cx="598" cy="259" r="18" fill="#A2F6F5"/>
+  <path d="M591 259.5L596 264.5L606 254" stroke="#200F0A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="628" y="256" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#FCFAF9">Face-swap blocked</text>
+  <text x="628" y="272" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#A2F6F5">Output no longer matches</text>
 </svg>

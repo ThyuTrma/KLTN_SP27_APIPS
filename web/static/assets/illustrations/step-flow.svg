@@ -1,47 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" fill="none" role="img" aria-label="Three-step protection flow: Upload portrait, choose protection level, download protected photo">
   <title>APIPS three-step protection workflow</title>
 
-  <rect width="840" height="210" rx="14" fill="#FAF9F6"/>
+  <rect width="840" height="210" rx="8" fill="#200F0A"/>
 
   <!-- Step 1 -->
-  <rect x="24" y="28" width="224" height="154" rx="12" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.5"/>
-  <circle cx="64" cy="68" r="18" fill="#E6ECE6"/>
-  <path d="M64 75V61M58 66L64 60L70 66" stroke="#4E6E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="94" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1F2421">1. Upload</text>
-  <rect x="46" y="102" width="180" height="54" rx="8" fill="#FAF9F6" stroke="#D5D1C8" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <circle cx="80" cy="129" r="14" stroke="#464E49" stroke-width="1.5"/>
-  <path d="M75 127.5H75.5M84.5 127.5H85M76.5 133.5C78.5 135 81.5 135 83.5 133.5" stroke="#464E49" stroke-width="1.4" stroke-linecap="round"/>
-  <rect x="106" y="120" width="96" height="6" rx="3" fill="#D5D1C8"/>
-  <rect x="106" y="133" width="64" height="6" rx="3" fill="#E5E2DC"/>
+  <rect x="24" y="28" width="224" height="154" rx="8" fill="#2B2538" stroke="#E3CCC0" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="64" cy="68" r="18" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.35"/>
+  <path d="M64 75V61M58 66L64 60L70 66" stroke="#A2F6F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#FCFAF9">1. Upload</text>
+  <rect x="46" y="102" width="180" height="54" rx="4" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <circle cx="80" cy="129" r="14" stroke="#FCFAF9" stroke-opacity="0.8" stroke-width="1.4"/>
+  <circle cx="75.5" cy="127" r="1.4" fill="#FCFAF9"/>
+  <circle cx="84.5" cy="127" r="1.4" fill="#FCFAF9"/>
+  <path d="M76.5 133.5C78.5 135 81.5 135 83.5 133.5" stroke="#FCFAF9" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="106" y="120" width="96" height="5" rx="2.5" fill="#E3CCC0" fill-opacity="0.45"/>
+  <rect x="106" y="133" width="64" height="5" rx="2.5" fill="#A69F9D" fill-opacity="0.4"/>
 
   <!-- Connector 1 -> 2 -->
-  <path d="M258 105H296" stroke="#89A290" stroke-width="2" stroke-linecap="round"/>
-  <path d="M289 98L297 105L289 112" stroke="#89A290" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M258 105H296" stroke="#858DF9" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M289 99L297 105L289 111" stroke="#858DF9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Step 2 -->
-  <rect x="308" y="28" width="224" height="154" rx="12" fill="#F2F4F0" stroke="#C5D4C9" stroke-width="1.5"/>
-  <circle cx="348" cy="68" r="18" fill="#4E6E58"/>
-  <path d="M340 68H356M344 63V73M352 65V71" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="378" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1F2421">2. Pick Level</text>
-  <rect x="330" y="106" width="54" height="44" rx="8" fill="#FFFFFF" stroke="#D5D1C8" stroke-width="1.2"/>
-  <text x="357" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#464E49">Low</text>
-  <rect x="393" y="106" width="54" height="44" rx="8" fill="#4E6E58"/>
-  <text x="420" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Mid</text>
-  <rect x="456" y="106" width="54" height="44" rx="8" fill="#FFFFFF" stroke="#D5D1C8" stroke-width="1.2"/>
-  <text x="483" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#464E49">High</text>
+  <!-- Step 2 (Highlighted Aubergine) -->
+  <rect x="308" y="28" width="224" height="154" rx="8" fill="#4D3F3B" stroke="#A2F6F5" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="348" cy="68" r="18" fill="#A2F6F5"/>
+  <path d="M340 68H356M344 63V73M352 65V71" stroke="#200F0A" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="378" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#FCFAF9">2. Pick Level</text>
+  <rect x="330" y="108" width="54" height="40" rx="999" fill="#200F0A" stroke="#E3CCC0" stroke-opacity="0.3"/>
+  <text x="357" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#A69F9D">Low</text>
+  <rect x="393" y="108" width="54" height="40" rx="999" fill="#A2F6F5"/>
+  <text x="420" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#200F0A">Mid</text>
+  <rect x="456" y="108" width="54" height="40" rx="999" fill="#200F0A" stroke="#858DF9" stroke-opacity="0.65"/>
+  <text x="483" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#B6BBFB">High</text>
 
   <!-- Connector 2 -> 3 -->
-  <path d="M542 105H580" stroke="#89A290" stroke-width="2" stroke-linecap="round"/>
-  <path d="M573 98L581 105L573 112" stroke="#89A290" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M542 105H580" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M573 99L581 105L573 111" stroke="#A2F6F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- Step 3 -->
-  <rect x="592" y="28" width="224" height="154" rx="12" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.5"/>
-  <circle cx="632" cy="68" r="18" fill="#E6ECE6"/>
-  <path d="M632 60V74M626 69L632 75L638 69" stroke="#4E6E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="662" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1F2421">3. Download</text>
-  <rect x="614" y="102" width="180" height="54" rx="8" fill="#E6ECE6" stroke="#C5D4C9" stroke-width="1.2"/>
-  <path d="M648 115L662 120V130C662 137 656 142 648 144C640 142 634 137 634 130V120L648 115Z" fill="#4E6E58"/>
-  <path d="M643.5 129.5L646.8 132.8L653 126.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="676" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1F2421">portrait_safe.png</text>
-  <text x="676" y="142" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#3D5745">Metadata removed</text>
+  <rect x="592" y="28" width="224" height="154" rx="8" fill="#2B2538" stroke="#E3CCC0" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="632" cy="68" r="18" fill="#200F0A" stroke="#A2F6F5" stroke-opacity="0.5"/>
+  <path d="M632 60V74M626 69L632 75L638 69" stroke="#A2F6F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="662" y="73" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#FCFAF9">3. Download</text>
+  <rect x="614" y="102" width="180" height="54" rx="4" fill="#200F0A" stroke="#A2F6F5" stroke-opacity="0.35"/>
+  <path d="M648 115L662 120V130C662 137 656 142 648 144C640 142 634 137 634 130V120L648 115Z" fill="#A2F6F5"/>
+  <path d="M643.5 129.5L646.8 132.8L653 126.5" stroke="#200F0A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="676" y="126" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#FCFAF9">portrait_safe.png</text>
+  <text x="676" y="142" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="300" fill="#A2F6F5">EXIF REMOVED</text>
 </svg>

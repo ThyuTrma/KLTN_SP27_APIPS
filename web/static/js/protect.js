@@ -37,6 +37,7 @@
   const sliderProtImg = document.getElementById("slider-prot-img");
   const compareStage = document.getElementById("compare-stage");
   const compareRange = document.getElementById("compare-range");
+  const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
 
   const qCloseness = document.getElementById("q-closeness");
   const qClosenessSub = document.getElementById("q-closeness-sub");
@@ -152,6 +153,10 @@
     compareStage.style.setProperty("--split", `${val}%`);
     compareRange.style.setProperty("--slider-progress", `${val}%`);
     compareRange.setAttribute("aria-valuetext", `${val}% original, ${100 - val}% protected`);
+    presetBtns.forEach((btn) => {
+      const target = Number(btn.dataset.split);
+      btn.setAttribute("aria-pressed", String(target === val));
+    });
   }
 
   function setComparisonMode(mode) {
@@ -380,12 +385,26 @@
   viewSideBtn.addEventListener("click", () => setComparisonMode("side"));
   viewSliderBtn.addEventListener("click", () => setComparisonMode("slider"));
   compareRange.addEventListener("input", syncSlider);
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      compareRange.value = String(btn.dataset.split || 50);
+      syncSlider();
+    });
+  });
   resetBtn.addEventListener("click", resetAll);
 
   window.addEventListener("beforeunload", () => {
     revokeUrl(origObjectUrl);
     revokeUrl(protObjectUrl);
   });
+
+  // Pre-select protection level if linked via /protect?level=low|mid|high
+  const params = new URLSearchParams(window.location.search);
+  const requestedLevel = (params.get("level") || "").toLowerCase();
+  if (["low", "mid", "high"].includes(requestedLevel)) {
+    const radio = form.querySelector(`input[name="level"][value="${requestedLevel}"]`);
+    if (radio) radio.checked = true;
+  }
 
   checkServiceHealth();
 })();

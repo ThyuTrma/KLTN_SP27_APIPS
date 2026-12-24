@@ -21,7 +21,7 @@ web/
 │   ├── index.html          # Home page
 │   ├── protect.html        # Interactive protection tool (upload, poll, compare slider, download)
 │   ├── results.html        # CSV-backed evaluation tables & inline SVG bar charts
-│   ├── css/styles.css      # Warm white / charcoal / soft sage green design system
+│   ├── css/styles.css      # Midnight Vault design system (DESIGN.md: Cocoa Black, Deep Plum, Mint Keyhole, Iris)
 │   ├── js/                 # nav.js, protect.js, results.js
 │   └── assets/             # logo.svg, favicon.svg, replaceable SVG illustrations
 ├── data/
@@ -71,7 +71,7 @@ A single environment variable controls the engine:
 | Variable | Default | Purpose |
 |---|---|---|
 | `APIPS_ENGINE` | `mock` | Set to `real` to load `engine/real_cloaker.py` (`protect(image_bytes, level) -> ProtectResult`) |
-| `APIPS_DETECTOR` | `opencv` (in mock) / `insightface` (in real) | Switch between lightweight OpenCV Haar detector and InsightFace SCRFD |
+| `APIPS_DETECTOR` | `opencv` (in mock) / `insightface` (in real) | Switch between bundled OpenCV YuNet ONNX face detector and InsightFace SCRFD |
 | `APIPS_RESULTS_CSV` | `../results/benchmark.csv` | Path to your completed evaluation CSV (copy `data/benchmark.csv.example` as a header reference) |
 | `APIPS_MAX_CONCURRENT` | `1` | Simultaneous GPU protection workers |
 | `APIPS_MAX_QUEUE` | `3` | Maximum waiting jobs before returning HTTP 503 (busy) |

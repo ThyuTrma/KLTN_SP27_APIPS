@@ -1,4 +1,4 @@
-/* Results page controller: loads CSV-backed evaluation JSON and draws inline SVG bar charts */
+/* Results page controller: loads CSV-backed evaluation JSON and renders dark-vault SVG bar charts */
 (() => {
   const statusBanner = document.getElementById("results-status");
   const errorBanner = document.getElementById("results-error");
@@ -56,7 +56,7 @@
   function renderEmptyChart(container, caption) {
     container.innerHTML = "";
     const svg = svgEl("svg", {
-      viewBox: "0 0 760 210",
+      viewBox: "0 0 760 216",
       role: "img",
       "aria-label": caption,
     });
@@ -65,17 +65,16 @@
         x: 2,
         y: 2,
         width: 756,
-        height: 206,
-        rx: 10,
-        fill: "#FAF9F6",
-        stroke: "#D5D1C8",
-        "stroke-width": 1.5,
-        "stroke-dasharray": "6 6",
+        height: 212,
+        fill: "#080b0e",
+        stroke: "#222c37",
+        "stroke-width": 1,
+        "stroke-dasharray": "5 5",
       })
     );
     const barX = [250, 326, 402, 478];
     const barH = [38, 58, 76, 98];
-    const barC = ["#E5E2DC", "#D5D1C8", "#C5D4C9", "#89A290"];
+    const barC = ["#222c37", "#38bdf8", "#ffb03a", "#00f0ff"];
     barX.forEach((x, i) => {
       svg.appendChild(
         svgEl("rect", {
@@ -83,34 +82,42 @@
           y: 138 - barH[i],
           width: 44,
           height: barH[i],
-          rx: 4,
           fill: barC[i],
-          opacity: 0.7,
+          opacity: i === 3 ? 0.85 : 0.72,
         })
       );
     });
     svg.appendChild(
-      svgEl("line", { x1: 220, y1: 138, x2: 552, y2: 138, stroke: "#89A290", "stroke-width": 1.4 })
+      svgEl("line", {
+        x1: 220,
+        y1: 138,
+        x2: 552,
+        y2: 138,
+        stroke: "#222c37",
+        "stroke-width": 1,
+      })
     );
     const title = svgEl("text", {
       x: 380,
-      y: 168,
+      y: 170,
       "text-anchor": "middle",
-      "font-family": "Inter, system-ui, sans-serif",
-      "font-size": 13,
-      "font-weight": 600,
-      fill: "#464E49",
+      "font-family": "JetBrains Mono, monospace",
+      "font-size": 12.5,
+      "font-weight": 500,
+      "letter-spacing": 0.8,
+      fill: "#ffb03a",
     });
-    title.textContent = "Chart waiting for CSV evaluation data ([TBD])";
+    title.textContent = "AWAITING CSV EVALUATION DATA [TBD]";
     svg.appendChild(title);
 
     const sub = svgEl("text", {
       x: 380,
-      y: 188,
+      y: 192,
       "text-anchor": "middle",
-      "font-family": "Inter, system-ui, sans-serif",
-      "font-size": 11.5,
-      fill: "#5D6660",
+      "font-family": "Space Grotesk, system-ui, sans-serif",
+      "font-size": 12,
+      "font-weight": 400,
+      fill: "#94a3b8",
     });
     sub.textContent = caption;
     svg.appendChild(sub);
@@ -120,20 +127,23 @@
   function renderGroupedBarChart(container, groups, series, ariaLabel) {
     const hasAnyValue = groups.some((g) => series.some((s) => typeof g.values[s.key] === "number"));
     if (!hasAnyValue) {
-      renderEmptyChart(container, "Place your completed benchmark.csv file in results/ to populate these bars automatically.");
+      renderEmptyChart(
+        container,
+        "Place your completed benchmark.csv file in results/ to populate these charts automatically."
+      );
       return;
     }
 
     container.innerHTML = "";
     const width = 760;
-    const height = 260;
-    const pad = { top: 20, right: 20, bottom: 52, left: 48 };
+    const height = 264;
+    const pad = { top: 22, right: 20, bottom: 52, left: 48 };
     const plotW = width - pad.left - pad.right;
     const plotH = height - pad.top - pad.bottom;
 
     const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": ariaLabel });
+    svg.appendChild(svgEl("rect", { width, height, fill: "#080b0e", stroke: "#222c37" }));
 
-    // Horizontal gridlines (0, 25, 50, 75, 100%)
     for (const tick of [0, 25, 50, 75, 100]) {
       const y = pad.top + plotH - (tick / 100) * plotH;
       svg.appendChild(
@@ -142,17 +152,19 @@
           y1: y,
           x2: width - pad.right,
           y2: y,
-          stroke: tick === 0 ? "#89A290" : "#E5E2DC",
-          "stroke-width": tick === 0 ? 1.4 : 1,
+          stroke: "#222c37",
+          "stroke-opacity": tick === 0 ? 1 : 0.65,
+          "stroke-width": 1,
         })
       );
       const lbl = svgEl("text", {
         x: pad.left - 8,
         y: y + 4,
         "text-anchor": "end",
-        "font-family": "Inter, system-ui, sans-serif",
-        "font-size": 11,
-        fill: "#5D6660",
+        "font-family": "JetBrains Mono, monospace",
+        "font-size": 10.5,
+        "font-weight": 400,
+        fill: "#94a3b8",
       });
       lbl.textContent = `${tick}%`;
       svg.appendChild(lbl);
@@ -181,18 +193,18 @@
             y,
             width: barW,
             height: Math.max(1, h),
-            rx: 3,
             fill: s.color,
           })
         );
 
         const valTxt = svgEl("text", {
           x: x + barW / 2,
-          y: Math.max(pad.top + 10, y - 5),
+          y: Math.max(pad.top + 10, y - 6),
           "text-anchor": "middle",
           "font-family": "JetBrains Mono, monospace",
           "font-size": 10,
-          fill: "#1F2421",
+          "font-weight": 400,
+          fill: "#e2e8f0",
         });
         valTxt.textContent = `${clamped.toFixed(0)}%`;
         svg.appendChild(valTxt);
@@ -202,10 +214,10 @@
         x: groupCenter,
         y: height - 20,
         "text-anchor": "middle",
-        "font-family": "Inter, system-ui, sans-serif",
+        "font-family": "Space Grotesk, system-ui, sans-serif",
         "font-size": 11.5,
         "font-weight": 500,
-        fill: "#1F2421",
+        fill: "#e2e8f0",
       });
       xLbl.textContent = g.label;
       svg.appendChild(xLbl);
@@ -215,7 +227,6 @@
   }
 
   function renderTables(data) {
-    // Table 1: Method summary
     summaryTbody.innerHTML = "";
     for (const row of data.summary_rows || []) {
       const tr = document.createElement("tr");
@@ -245,7 +256,6 @@
       summaryTbody.appendChild(tr);
     }
 
-    // Table 2: Robustness across conditions
     const conditions = data.conditions || [];
     robustnessHeadRow.innerHTML = '<th scope="col">Method</th>';
     for (const c of conditions) {
@@ -275,10 +285,9 @@
       robustnessTbody.appendChild(tr);
     }
 
-    // Chart 1: White-box vs Black-box PSR per method
     const summarySeries = [
-      { key: "wb", label: "White-box (inswapper_128)", color: "#4E6E58" },
-      { key: "bb", label: "Black-box (SimSwap)", color: "#89A290" },
+      { key: "wb", label: "White-box (inswapper_128)", color: "#38bdf8" },
+      { key: "bb", label: "Black-box (SimSwap)", color: "#ffb03a" },
     ];
     renderLegend(summaryChartLegend, summarySeries);
     const summaryGroups = (data.summary_rows || [])
@@ -294,8 +303,7 @@
       "Bar chart comparing white-box and black-box protection rate across methods"
     );
 
-    // Chart 2: Robustness across conditions (Fawkes vs Standard PGD vs APIPS Mid)
-    const palette = ["#B7B4AC", "#8B958E", "#4E6E58", "#2F4A38"];
+    const palette = ["#64748b", "#38bdf8", "#ffb03a", "#00f0ff"];
     const robRows = (data.robustness_rows || []).slice(0, 4);
     const robSeries = robRows.map((r, i) => ({
       key: r.method,
@@ -308,7 +316,12 @@
       for (const r of robRows) {
         values[r.method] = r.conditions ? r.conditions[c.key] : null;
       }
-      return { label: c.label.replace("Face Restoration (GFPGAN)", "GFPGAN").replace("Social Media (FB / Zalo)", "FB / Zalo"), values };
+      return {
+        label: c.label
+          .replace("Face Restoration (GFPGAN)", "GFPGAN")
+          .replace("Social Media (FB / Zalo)", "FB / Zalo"),
+        values,
+      };
     });
     renderGroupedBarChart(
       robustnessChartWrap,
