@@ -5,8 +5,9 @@ Public image contract:
     - ``swap(source_rgb, target_rgb)`` returns a new RGB uint8 image.
 
 InsightFace inswapper_128 is supported directly. SimSwap is exposed through a
-small backend adapter because official SimSwap checkpoints are tied to the
-specific SimSwap repository/configuration used to train or distribute them.
+small backend adapter because SimSwap checkpoints are tied to the repository
+and configuration used to train or distribute them. A local 224-pixel backend
+for the official SimSwap architecture is available in ``eval.simswap_backend``.
 """
 from __future__ import annotations
 

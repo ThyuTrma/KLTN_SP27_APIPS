@@ -73,6 +73,10 @@ lpips = [
     { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
+simswap = [
+    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -94,10 +98,11 @@ requires-dist = [
     { name = "scikit-image", specifier = ">=0.24.0" },
     { name = "scipy", specifier = ">=1.14.0" },
     { name = "torch", marker = "extra == 'lpips'", specifier = ">=2.4.0", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torch", marker = "extra == 'simswap'", specifier = ">=2.4.0", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torchvision", marker = "extra == 'lpips'", specifier = ">=0.19.0", index = "https://download.pytorch.org/whl/cpu" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32.0" },
 ]
-provides-extras = ["lpips", "dev"]
+provides-extras = ["lpips", "simswap", "dev"]
 
 [[package]]
 name = "certifi"
