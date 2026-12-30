@@ -15,7 +15,6 @@ from .losses import compute_spatial_mask, generate_orthogonal_null, total_variat
 from .models import device, face_app, get_arcface_emb, lpips_fn
 from .presets import PROTECTION_CONFIGS, PROTECTION_PRESETS
 
-
 def _check_pose_warning(kps: np.ndarray, det_score: float) -> str | None:
     if det_score < 0.65:
         return "Độ tin cậy nhận diện thấp (ảnh mờ hoặc bị che khuất)."
@@ -25,7 +24,6 @@ def _check_pose_warning(kps: np.ndarray, det_score: float) -> str | None:
     if nose_offset > 0.35:
         return "Khuôn mặt đang nghiêng nhiều, hiệu quả bảo vệ có thể giảm."
     return None
-
 
 def protect_image(
     img_rgb: np.ndarray,
@@ -115,7 +113,7 @@ def protect_image(
         loss_lpips = lpips_fn(x_adv * 2.0 - 1.0, x_orig * 2.0 - 1.0).mean() if cfg["lpips_w"] > 0 else 0.0
         loss_tv = total_variation_loss(masked_delta) if cfg["tv_w"] > 0 else 0.0
 
-        total_loss = loss_id + cfg["lpips_w"] * loss_lpips + cfg["tv_w"] * loss_tv
+        total_loss = 4.0 * loss_id + cfg["lpips_w"] * loss_lpips + cfg["tv_w"] * loss_tv
         total_loss.backward()
 
         with torch.no_grad():

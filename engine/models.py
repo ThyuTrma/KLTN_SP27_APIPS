@@ -35,4 +35,5 @@ for p in lpips_fn.parameters():
     p.requires_grad = False
 
 def get_arcface_emb(img_112: torch.Tensor) -> torch.Tensor:
-    return F.normalize(arcface_model((img_112 - 0.5) / 0.5), p=2, dim=1)
+    img_bgr = img_112[:, [2, 1, 0], :, :]
+    return F.normalize(arcface_model((img_bgr - 0.5) / 0.5), p=2, dim=1)
